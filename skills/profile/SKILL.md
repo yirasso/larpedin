@@ -26,7 +26,7 @@ Find the one thing this person should be remembered for, given the target, and m
 
 The sections, in LinkedIn's terms:
 
-- **Headline** (220 characters): what they are and their edge, the important words first, since mobile cuts it at around 60. Give three options that differ in angle, and recommend one.
+- **Headline** (220 characters): short, about 60 characters and one or two parts: what they are, and where or what field ("Automation Engineer @ Acme | Founder @ Beta", "Law Student @ Coimbra"). Nothing they no longer do as if current. No lists of tools, slogans or full sentences: those go in About and skills. Longer only if they ask. Give three options, and recommend one.
 - **About** (2,600): the first 200 or so characters show before "see more", so open with the strongest true thing, not a greeting. Then proof, then how they work or what they want, then how to reach them. Usually 800 to 1,500 characters.
 - **Experience**, one per role: title (100), company, dates, place, type; description (2,000) as one line of context and two to five "•" lines, the outcome first.
 - **Education**, one per degree: school, degree, field, dates; description (1,000) only when it adds something.

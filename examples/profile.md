@@ -3,15 +3,15 @@
 ## Headline
 Recommended:
 ```headline
-Junior backend developer from September 2027 | Node.js, PostgreSQL, Rust | Computer Engineering | Porto
+Computer Engineering | Seeking a Junior Backend Role
 ```
 Alternative (work first):
 ```headline
-Built a coffee roastery's shop ordering page (React, Node.js, PostgreSQL) | Looking for a junior backend role from September 2027
+Working Student @ Moonbean Roasters | Computer Engineering
 ```
-Alternative (range):
+Alternative (simplest):
 ```headline
-Computer Engineering | Node.js, PostgreSQL, Rust, C | Seeking a junior backend job from September 2027 | Porto
+Computer Engineering @ Fictional Institute of Porto
 ```
 
 ## About

@@ -48,13 +48,13 @@ The commands `/larpedin:setup`, `/larpedin:profile` and `/larpedin:post` do the 
 2. shows you the before and after, and what it would add or remove, and asks once;
 3. fills in and saves every section, with *Notify network* off, and checks the result.
 
-It also reminds you when the photo is missing or old, and suggests three free banners that suit your field. It puts one on only if you pick it.
+It also reminds you when the photo is missing or old, and suggests five free banners that suit your field. It puts one on only if you pick it.
 
 "Put my old profile back" fills the saved text in again. If LinkedIn shows a CAPTCHA or a security check, Claude stops and hands over to you.
 
 See what it made of a [fictional CV](examples/cv.md): [the profile](examples/profile.md). Its headline:
 
-> Junior backend developer from September 2027 | Node.js, PostgreSQL, Rust | Computer Engineering | Porto
+> Computer Engineering | Seeking a Junior Backend Role
 
 **Posts.** Claude drafts the post and shows you the exact text and the audience. Only after your yes does it publish, in your browser or through LinkedIn's official API. With the API, the publishing tool refuses any text that is not the one you were shown.
 
