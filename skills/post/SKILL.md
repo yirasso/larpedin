@@ -2,12 +2,12 @@
 name: post
 description: Writes a LinkedIn post in the person's own voice and, after they approve the exact text, publishes it on their LinkedIn, in their own browser or through LinkedIn's official API. Use on "write a LinkedIn post about...", "post this on LinkedIn", "publish it on my LinkedIn".
 argument-hint: "[what the post is about]"
-allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/larpdin.mjs" init) Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/larpdin.mjs" status) Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/larpdin.mjs" preview *)
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/larpedin.mjs" init) Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/larpedin.mjs" status) Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/larpedin.mjs" preview *)
 ---
 
 # Write and publish a LinkedIn post
 
-The tool is `node "${CLAUDE_PLUGIN_ROOT}/scripts/larpdin.mjs"`, written `larpdin` below. `larpdin init` prints the private folder. If `facts.md` is there, read it for who the person is and how they write. A post does not need it.
+The tool is `node "${CLAUDE_PLUGIN_ROOT}/scripts/larpedin.mjs"`, written `larpedin` below. `larpedin init` prints the private folder. If `facts.md` is there, read it for who the person is and how they write. A post does not need it.
 
 ## 1. Draft
 
@@ -24,9 +24,9 @@ Save it as `posts/<date>-<topic>.txt` in the private folder.
 
 ## 2. Show it and ask
 
-Run `larpdin status` to see which way it will be published. Connected means through the API; not connected, or no Node, means in the browser. Both are fine, so do not push them to connect. If the token expired, ask which they want: renew it (`larpdin:setup`, part 2), or the browser.
+Run `larpedin status` to see which way it will be published. Connected means through the API; not connected, or no Node, means in the browser. Both are fine, so do not push them to connect. If the token expired, ask which they want: renew it (`larpedin:setup`, part 2), or the browser.
 
-**API**: run `larpdin preview <file>` (add `CONNECTIONS` if only connections should see it; the default is everyone). **Browser**: read the file back.
+**API**: run `larpedin preview <file>` (add `CONNECTIONS` if only connections should see it; the default is everyone). **Browser**: read the file back.
 
 Put the **whole text** in your message, word for word, with the audience and, with the API, the account name, and ask whether to publish exactly that. In the browser, the first time only, add: "LinkedIn does not allow tools that automate its website, and may restrict or close an account for it." Then stop and wait.
 
@@ -34,7 +34,7 @@ Put the **whole text** in your message, word for word, with the audience and, wi
 
 Only after a clear yes, from the person, in the chat, to that very text. "Write and publish a post about X" is not that yes: they have not seen the text yet. If anything changes, go back to part 2.
 
-**API**: `larpdin publish <file> <code>`, with the code from the preview (and `CONNECTIONS` again if it was used). The tool refuses a text that is not the one previewed. Give them the link.
+**API**: `larpedin publish <file> <code>`, with the code from the preview (and `CONNECTIONS` again if it was used). The tool refuses a text that is not the one previewed. Give them the link.
 
 If it fails, say what it said. Never publish again by yourself after "may or may not be live": have them look at their profile first.
 
@@ -44,4 +44,4 @@ One post, one yes. Do not put this on a schedule or in a loop.
 
 ## 4. Or copy it
 
-`larpdin copy <file>` puts the text on the clipboard; they paste it at https://www.linkedin.com/feed/ under *Start a post*. If the clipboard fails, give the text in a code block.
+`larpedin copy <file>` puts the text on the clipboard; they paste it at https://www.linkedin.com/feed/ under *Start a post*. If the clipboard fails, give the text in a code block.

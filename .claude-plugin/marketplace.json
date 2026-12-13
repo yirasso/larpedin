@@ -1,12 +1,12 @@
 {
-  "name": "larpdin",
+  "name": "larpedin",
   "owner": {
     "name": "yirasso"
   },
-  "description": "LarpdIn: a better LinkedIn profile and posts, by talking to Claude.",
+  "description": "LarpedIn: a better LinkedIn profile and posts, by talking to Claude.",
   "plugins": [
     {
-      "name": "larpdin",
+      "name": "larpedin",
       "source": "./",
       "description": "An excellent LinkedIn profile by talking to Claude, from your CV and GitHub, filled in on LinkedIn in your own browser, and posts, each with your yes."
     }

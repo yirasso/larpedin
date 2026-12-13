@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// LarpdIn's one tool: private folder, length checks, clipboard, and posting through LinkedIn's official API.
+// LarpedIn's one tool: private folder, length checks, clipboard, and posting through LinkedIn's official API.
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const API = 'https://api.linkedin.com/v2'
-const home = () => process.env.LARPDIN_HOME || join(homedir(), '.larpdin')
+const home = () => process.env.LARPEDIN_HOME || join(homedir(), '.larpedin')
 const tokenFile = () => join(home(), 'token.json')
 
 // Characters LinkedIn accepts per field. JS counts an emoji as 2, so the check errs on the short side.
@@ -162,14 +162,14 @@ export function check(markdown) {
 
 // --- command line ----------------------------------------------------------
 
-const HELP = `larpdin init                              make the private folder and print its path
-larpdin check <file.md>                   check every block against LinkedIn's limits
-larpdin copy <file>                       copy a post to the clipboard
-larpdin connect                           save the LinkedIn token that is on the clipboard
-larpdin status                            say whether LinkedIn is connected, and as whom
-larpdin disconnect                        delete the saved token
-larpdin preview <file> [CONNECTIONS]      show the exact post and its code
-larpdin publish <file> <code> [CONNECTIONS]   publish what was previewed`
+const HELP = `larpedin init                              make the private folder and print its path
+larpedin check <file.md>                   check every block against LinkedIn's limits
+larpedin copy <file>                       copy a post to the clipboard
+larpedin connect                           save the LinkedIn token that is on the clipboard
+larpedin status                            say whether LinkedIn is connected, and as whom
+larpedin disconnect                        delete the saved token
+larpedin preview <file> [CONNECTIONS]      show the exact post and its code
+larpedin publish <file> <code> [CONNECTIONS]   publish what was previewed`
 
 async function main([command, ...args]) {
   if (command === 'init') return init()

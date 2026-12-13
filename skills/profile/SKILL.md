@@ -2,12 +2,12 @@
 name: profile
 description: Writes or improves a whole LinkedIn profile from real facts - headline, About, experience, education, projects, skills - each within LinkedIn's limits - and, after one yes, fills it in on LinkedIn in their own browser. Use on "revamp my LinkedIn", "write my headline", "improve my About", "make me a LinkedIn profile", "put my old profile back", or any request about LinkedIn profile sections.
 argument-hint: "[section, or target role]"
-allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/larpdin.mjs" init) Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/larpdin.mjs" check *)
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/larpedin.mjs" init) Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/larpedin.mjs" check *)
 ---
 
 # Write the LinkedIn profile
 
-The tool is `node "${CLAUDE_PLUGIN_ROOT}/scripts/larpdin.mjs"`, written `larpdin` below. `larpdin init` prints the private folder. Read `facts.md` there; if there is none, do the `larpdin:setup` skill first (part 1 only). Add to it any new fact the person tells you.
+The tool is `node "${CLAUDE_PLUGIN_ROOT}/scripts/larpedin.mjs"`, written `larpedin` below. `larpedin init` prints the private folder. Read `facts.md` there; if there is none, do the `larpedin:setup` skill first (part 1 only). Add to it any new fact the person tells you.
 
 ## The one rule
 
@@ -47,7 +47,7 @@ the text
 ```
 ````
 
-Run `larpdin check <profile.md>` and shorten whatever is too long until it passes. (No Node: count with care and stay 5% under.) Then reread each claim against `facts.md`.
+Run `larpedin check <profile.md>` and shorten whatever is too long until it passes. (No Node: count with care and stay 5% under.) Then reread each claim against `facts.md`.
 
 Then put it on LinkedIn: follow [apply.md](apply.md), which saves the old profile, shows before and after, asks once and applies it all. Skip that if they only asked for text.
 

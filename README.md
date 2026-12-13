@@ -1,22 +1,22 @@
 <div align="center">
 
-# LarpdIn
+# LarpedIn
 
 **An excellent LinkedIn profile, by talking to Claude.**
 
 Give it your CV, your GitHub or just your own words. It writes every section of your profile and fills it in on LinkedIn, in your own browser, once you say yes. It writes and publishes your posts too.
 
-[![Version](https://img.shields.io/github/package-json/v/yirasso/larpdin?filename=.claude-plugin%2Fplugin.json&label=version&color=D97757)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/github/package-json/v/yirasso/larpedin?filename=.claude-plugin%2Fplugin.json&label=version&color=D97757)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](https://code.claude.com/docs/en/plugins)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](#requirements)
 
 </div>
 
-The name is a joke. The output is not: LarpdIn presents what you really did as well as it can be presented, and is told never to invent a job, a degree, a date or a number.
+The name is a joke. The output is not: LarpedIn presents what you really did as well as it can be presented, and is told never to invent a job, a degree, a date or a number.
 
 > [!WARNING]
-> LinkedIn [prohibits](https://www.linkedin.com/help/linkedin/answer/a1341387) third-party tools that automate its website, and that is how LarpdIn edits your profile. **It can get your account restricted or closed.** If you do not accept that risk, ask for the text only and paste it yourself.
+> LinkedIn [prohibits](https://www.linkedin.com/help/linkedin/answer/a1341387) third-party tools that automate its website, and that is how LarpedIn edits your profile. **It can get your account restricted or closed.** If you do not accept that risk, ask for the text only and paste it yourself.
 
 > [!NOTE]
 > This is an early version. Filling in a profile and publishing a post have been tried from start to finish on stand-ins for LinkedIn, not yet on the real site.
@@ -26,8 +26,8 @@ The name is a joke. The output is not: LarpdIn presents what you really did as w
 In Claude Code:
 
 ```
-/plugin marketplace add yirasso/larpdin
-/plugin install larpdin@larpdin
+/plugin marketplace add yirasso/larpedin
+/plugin install larpedin@larpedin
 ```
 
 Then just talk to it, in any language:
@@ -36,9 +36,9 @@ Then just talk to it, in any language:
 - "Write me three headlines for product roles."
 - "Write a LinkedIn post about the project in this folder."
 
-To let it work on LinkedIn, add the [Claude in Chrome](https://code.claude.com/docs/en/chrome) extension, run `/chrome` in Claude Code, and sign in to LinkedIn in that browser yourself. LarpdIn never asks for your password.
+To let it work on LinkedIn, add the [Claude in Chrome](https://code.claude.com/docs/en/chrome) extension, run `/chrome` in Claude Code, and sign in to LinkedIn in that browser yourself. LarpedIn never asks for your password.
 
-The commands `/larpdin:setup`, `/larpdin:profile` and `/larpdin:post` do the same, for those who prefer them.
+The commands `/larpedin:setup`, `/larpedin:profile` and `/larpedin:post` do the same, for those who prefer them.
 
 ## What you get
 
@@ -71,15 +71,15 @@ LinkedIn's tokens last 60 days; after that, repeat steps 3 and 4.
 
 ## Your data
 
-- Everything is kept in `~/.larpdin` on your computer: your facts, your old and new profile, your drafts and the API token. The folder tells git to ignore it. Delete it to delete everything. Set `LARPDIN_HOME` to keep it elsewhere.
+- Everything is kept in `~/.larpedin` on your computer: your facts, your old and new profile, your drafts and the API token. The folder tells git to ignore it. Delete it to delete everything. Set `LARPEDIN_HOME` to keep it elsewhere.
 - The token is a plain file that only your user account is meant to read, and it is sent only to `api.linkedin.com`. It can post in your name, so treat it like a password. "Disconnect my LinkedIn" deletes it from your computer.
-- LarpdIn has no server and no telemetry. What Claude reads, such as your CV, goes to Anthropic like the rest of your conversation.
+- LarpedIn has no server and no telemetry. What Claude reads, such as your CV, goes to Anthropic like the rest of your conversation.
 
 ## Questions
 
 ### Why does it use my browser?
 
-LinkedIn offers no open way for an app to edit a personal profile: its [Profile Edit API](https://learn.microsoft.com/en-us/linkedin/shared/integrations/people/profile-edit-api) is only for developers it approves. The browser is the only way left. LarpdIn works only on your own profile: it does not read other people's, connect, message or like, and it does not try to hide from LinkedIn.
+LinkedIn offers no open way for an app to edit a personal profile: its [Profile Edit API](https://learn.microsoft.com/en-us/linkedin/shared/integrations/people/profile-edit-api) is only for developers it approves. The browser is the only way left. LarpedIn works only on your own profile: it does not read other people's, connect, message or like, and it does not try to hide from LinkedIn.
 
 ### Can it post by itself, on a schedule?
 
@@ -108,8 +108,8 @@ claude plugin validate .
 claude --plugin-dir .
 ```
 
-The tests run against a local stand-in for LinkedIn and never reach the real site. To try the browser part, serve `tests/mock-profile.html` and point Claude at it instead of LinkedIn. The plugin is three [skills](skills) and [one script](scripts/larpdin.mjs) with no dependencies.
+The tests run against a local stand-in for LinkedIn and never reach the real site. To try the browser part, serve `tests/mock-profile.html` and point Claude at it instead of LinkedIn. The plugin is three [skills](skills) and [one script](scripts/larpedin.mjs) with no dependencies.
 
 ## License
 
-[MIT](LICENSE). LarpdIn is an independent project, not affiliated with, endorsed or sponsored by LinkedIn. LinkedIn is a trademark of LinkedIn Corporation.
+[MIT](LICENSE). LarpedIn is an independent project, not affiliated with, endorsed or sponsored by LinkedIn. LinkedIn is a trademark of LinkedIn Corporation.

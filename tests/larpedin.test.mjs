@@ -5,11 +5,11 @@ import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, beforeEach, test } from 'node:test'
-import { check, connect, preview, publish } from '../scripts/larpdin.mjs'
+import { check, connect, preview, publish } from '../scripts/larpedin.mjs'
 
 const TOKEN = 'FAKE-token_'.repeat(8)
-const dir = mkdtempSync(join(tmpdir(), 'larpdin-'))
-process.env.LARPDIN_HOME = join(dir, 'home')
+const dir = mkdtempSync(join(tmpdir(), 'larpedin-'))
+process.env.LARPEDIN_HOME = join(dir, 'home')
 const file = join(dir, 'post.txt')
 
 let posts, status
@@ -90,12 +90,12 @@ test('explains a refusal, and never retries when the answer is lost', async () =
 })
 
 test('a bad token is refused and does not replace the good one', async () => {
-  const saved = join(process.env.LARPDIN_HOME, 'token.json')
+  const saved = join(process.env.LARPEDIN_HOME, 'token.json')
   await assert.rejects(connect('some sentence that was on the clipboard, not a token'), /does not hold/)
   await assert.rejects(connect('b'.repeat(80)), /expired/)
   assert.equal(JSON.parse(readFileSync(saved, 'utf8')).token, TOKEN)
   if (process.platform !== 'win32') assert.equal(statSync(saved).mode & 0o777, 0o600)
-  assert.ok(existsSync(join(process.env.LARPDIN_HOME, '.gitignore')))
+  assert.ok(existsSync(join(process.env.LARPEDIN_HOME, '.gitignore')))
 })
 
 test('checks each block against its own limit', () => {
