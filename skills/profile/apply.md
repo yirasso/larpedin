@@ -36,16 +36,41 @@ Then wait. One clear yes covers all of it, so do not ask again field by field. A
 
 In the order About, experience, education, projects, skills, headline. The headline goes last because LinkedIn's form for a new job overwrites it with the job title:
 
+Use the fast way whenever the browser tool can run JavaScript in the page (`javascript_tool` in Claude in Chrome). It fills in only what a person would see in the form; never call LinkedIn's internal API.
+
+### The fast way
+
+[form.js](../../scripts/form.js) (`${CLAUDE_PLUGIN_ROOT}/scripts/form.js`) fills in an open form, turns *Notify network* off, reads every field back and saves, waiting only as long as the page needs. Any doubt stops it before saving.
+
+1. Read the file, then run this once in the profile tab, with the whole file in place of `FILE`: `sessionStorage.larpedin = '(' + (() => { FILE }) + ')()'; eval(sessionStorage.larpedin)`. Drop the file's comments and change nothing else.
+2. Get the address of each existing entry's form from its edit link. New ones, under the profile address: `details/experience/edit/forms/new/`, `details/education/edit/forms/new/`, `edit/forms/project/new/`, `skills/edit/forms/new/`. About is `edit/forms/summary/new/` and the headline `edit/intro/`. If one shows an error, use the page's own button.
+3. Put the whole section, or several, in one batch (`browser_batch`), two actions for each form: go to its address, then
+
+   ```js
+   eval(sessionStorage.larpedin); JSON.stringify(await larpedin.fill({ 'Project name': '…', 'Description': 'line one\n\nline two' }))
+   ```
+
+   Names are the labels on the page, in its language; `'Year 2'` is the second field called "Year". A list takes the text of its option (`'Start month': 'July'`), a tick box `true` or `false`. If the page is not in English, pass the button's name: `fill({…}, { save: 'Guardar' })`. Give only fields that were in the before and after, and no wait or screenshot between forms.
+   `{ dry: true }` fills in without saving and returns the old values. Use it when the form may hold something the page did not show, and add that to the `before-` file first.
+4. All skills in one go, from the new skill form: `await larpedin.skills(['Rust', 'Git'])`; add `{ field: 'Competência', save: 'Guardar' }` with the page's own names if it is not in English.
+
+An error stops the batch at that form: the ones before it are saved, the ones after it are untouched. `Nothing was saved`: put it right (a wrong label is listed in the message) and go on from that form. `UNCONFIRMED`: look at the page before anything else. `STOP`: stop, as above. If the same form fails twice, do that one by hand.
+
+### By hand
+
 1. Open the form with the section's own edit or add button, and find the fields by their labels, in whatever language the page is.
 2. Turn **Notify network** off wherever the form has it. The form may shift when you do, so find the fields again before you click. Never reuse a field reference from an earlier page load.
-3. First add to the `before-` file any old value that the page did not show (a ticked box, the employment type). Then replace the whole field. Change only fields that were in the before and after. If the form demands something you do not know (a month, say), do not guess: skip that entry and ask at the end.
-   An approved field that the form does not have is no reason to stop: mention it at the end.
+3. First add to the `before-` file any old value that the page did not show (a ticked box, the employment type). Then replace the whole field.
 4. Read the fields back before saving, with something that shows the whole value (a screenshot cuts long text). They must be the approved text, whole, with its line breaks: typing can drop letters, so set the field's value directly where the tool can.
-5. Save, and check that the page shows the new text. LinkedIn may then offer a ready-made post about the change: dismiss it, never publish it. If the site refuses it, read why. Shorten a text that is too long without changing what it says, and tell them at the end. Try anything else once more at most, then skip it and report it.
+5. Save, and check that the page shows the new text. Skills go in one at a time.
 
-Skills go in one at a time, picked from LinkedIn's suggestions when one means the same; put them in order or pin them only if the page offers it.
+### Either way
 
-Keep a log in `applied.md` in the private folder, so that a run that was cut short goes on from there and can be undone. Each run opens with a heading that names its `before-` file and closes with `finished`. After each save, at once, add a line that says `changed`, `added` or `removed` and which entry it was: `added: experience, Café Nebula, Waiter, Jul 2022 to Aug 2022`. If a check or an error hides the result of a save, write `unconfirmed` instead, and look at the page first when you go on. Before adding any entry, look at the page first: it may be there already.
+- Change only fields that were in the before and after. If the form demands something you do not know (a month, say), do not guess: skip that entry and ask at the end. An approved field that the form does not have is no reason to stop: mention it at the end.
+- LinkedIn may offer a ready-made post about a change: dismiss it or go to the next form, never publish it.
+- If the site refuses a text, read why. Shorten one that is too long without changing what it says, and tell them at the end. Try anything else once more at most, then skip it and report it.
+
+Keep a log in `applied.md` in the private folder, so that a run that was cut short goes on from there and can be undone. Each run opens with a heading that names its `before-` file and closes with `finished`. After each batch, or each save by hand, at once, add a line for every entry saved, saying `changed`, `added` or `removed` and which entry it was, like `added: experience, Café Nebula, Waiter, Jul 2022 to Aug 2022`. If a check or an error hides the result of a save, write `unconfirmed` instead, and look at the page first when you go on. Before adding any entry, look at the page first: it may be there already.
 
 Nothing beyond what they approved gets saved. If something new comes up, finish the rest and ask at the end.
 

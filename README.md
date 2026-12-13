@@ -19,7 +19,7 @@ The name is a joke. The output is not: LarpedIn presents what you really did as 
 > LinkedIn [prohibits](https://www.linkedin.com/help/linkedin/answer/a1341387) third-party tools that automate its website, and that is how LarpedIn edits your profile. **It can get your account restricted or closed.** If you do not accept that risk, ask for the text only and paste it yourself.
 
 > [!NOTE]
-> This is an early version. Filling in a profile has been tried on one real LinkedIn account. Putting an old profile back and publishing a post have only been tried on stand-ins.
+> This is an early version. Filling in a profile has been tried on one real LinkedIn account; the fast way of doing it has saved one entry there, and filled in the other forms without saving. Putting an old profile back and publishing a post have only been tried on stand-ins.
 
 ## Install
 
@@ -108,7 +108,7 @@ claude plugin validate .
 claude --plugin-dir .
 ```
 
-The tests run against a local stand-in for LinkedIn and never reach the real site. To try the browser part, serve `tests/mock-profile.html` and point Claude at it instead of LinkedIn. The plugin is three [skills](skills) and [one script](scripts/larpedin.mjs) with no dependencies.
+The tests run against a local stand-in for LinkedIn and never reach the real site. The form test needs Chrome, Edge or Chromium, and is skipped without one. To try the browser part, serve `tests/mock-profile.html` and point Claude at it instead of LinkedIn. The plugin is three [skills](skills) and two scripts, [one for the files and the API](scripts/larpedin.mjs) and [one that fills in a form on the page](scripts/form.js), with no dependencies.
 
 ## License
 

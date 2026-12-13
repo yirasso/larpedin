@@ -4,14 +4,15 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>Mock profile (not LinkedIn)</title>
-<style>body{font:16px sans-serif;max-width:720px;margin:2rem auto}p{white-space:pre-wrap}label{display:block;margin:.5rem 0}textarea,input:not([type=checkbox]){width:100%}textarea{height:9rem}</style>
+<style>body{font:16px sans-serif;max-width:720px;margin:2rem auto}p{white-space:pre-wrap}label{display:block;margin:.5rem 0}textarea,[contenteditable],input:not([type=checkbox]){width:100%}textarea{height:9rem}</style>
 <h1>Zara Quill</h1>
 <main></main>
 <dialog><form method="dialog"></form></dialog>
+<div role="dialog">Messages <input aria-label="Search messages"></div>
 <script>
 const F = { // section: [field label, limit, multiline, required]
   Intro: [['Headline', 220, 0, 1]],
-  About: [['Summary', 2600, 1, 0]],
+  About: [['Summary', 2600, 2, 0]],
   Experience: [['Title', 100, 0, 1], ['Company', 100, 0, 1], ['Start date', 20, 0, 1], ['End date', 20, 0, 0], ['Location', 100, 0, 0], ['Description', 2000, 1, 0]],
   Education: [['School', 100, 0, 1], ['Degree', 100, 0, 0], ['Field of study', 100, 0, 0], ['Start date', 20, 0, 0], ['End date', 20, 0, 0], ['Grade', 80, 0, 0], ['Description', 1000, 1, 0]],
   Projects: [['Project name', 255, 0, 1], ['Date', 20, 0, 0], ['Description', 2000, 1, 0]],
@@ -36,8 +37,13 @@ function draw() {
 }
 function edit(s, i) {
   const form = document.querySelector('form'), error = el('p', { role: 'alert' })
-  const notify = el('input', { type: 'checkbox', checked: true })
-  const inputs = F[s].map(([n, , multi]) => el(multi ? 'textarea' : 'input', { name: n, value: data[s][i]?.[n] ?? '' }))
+  const notify = el('input', { type: 'checkbox', checked: true, role: 'switch' })
+  const inputs = F[s].map(([n, , multi]) => {
+    const value = data[s][i]?.[n] ?? ''
+    if (multi !== 2) return el(multi ? 'textarea' : 'input', { name: n, value })
+    const e = el('div', { contentEditable: true, ariaLabel: n, name: n }, ...value.split('\n').map(t => el('p', {}, t || el('br')))) // an editor like LinkedIn's
+    return Object.defineProperty(e, 'value', { get: () => [...e.children].map(p => p.textContent).join('\n') })
+  })
   const save = el('button', { type: 'button', textContent: 'Save', onclick() {
     for (const [k, [n, limit, , required]] of F[s].entries()) {
       if (inputs[k].value.length > limit) return error.textContent = `${n}: exceeded maximum length of ${limit} characters`
@@ -51,13 +57,20 @@ function edit(s, i) {
   const remove = el('button', { type: 'button', textContent: `Delete ${s}`, onclick() { finish('delete', s, data[s].splice(i, 1)[0]) } })
   form.replaceChildren(el('h2', { textContent: `${i < 0 ? 'Add' : 'Edit'} ${s}` }), el('label', {}, notify, ' Notify network'),
     ...inputs.map(e => el('label', {}, e.name, e)), error, save, ...(i < 0 || single(s) ? [] : [remove]), el('button', { textContent: 'Cancel' }))
-  document.querySelector('dialog').showModal()
+  if (!document.querySelector('dialog').open) document.querySelector('dialog').showModal()
 }
 function finish(action, section, item, notified) {
   log.push({ action, section, item, notified })
   localStorage[key] = JSON.stringify(data); localStorage.log = JSON.stringify(log)
   document.querySelector('dialog').close(); draw()
+  if (action === 'save' && section === 'Skills') { // LinkedIn asks for the next one
+    document.querySelector('form').replaceChildren(el('button', { textContent: 'No' }), el('button', { type: 'button', textContent: 'Add more skills', onclick: () => edit('Skills', -1) }))
+    document.querySelector('dialog').showModal()
+  }
 }
 draw()
+document.execCommand('defaultParagraphSeparator', false, 'p')
+// ?selftest: checks scripts/form.js on this page; tests/form.test.mjs runs it in a headless browser
+if (location.search === '?selftest') document.write('<script src="../scripts/form.js"><\/script><script src="form-selftest.js"><\/script>')
 </script>
 </html>
