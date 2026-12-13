@@ -34,14 +34,14 @@ Then wait. One clear yes covers all of it, so do not ask again field by field. A
 
 ## 3. Apply
 
-In the order headline, About, experience, education, projects, skills:
+In the order About, experience, education, projects, skills, headline. The headline goes last because LinkedIn's form for a new job overwrites it with the job title:
 
 1. Open the form with the section's own edit or add button, and find the fields by their labels, in whatever language the page is.
-2. Turn **Notify network** off wherever the form has it.
+2. Turn **Notify network** off wherever the form has it. The form may shift when you do, so find the fields again before you click. Never reuse a field reference from an earlier page load.
 3. First add to the `before-` file any old value that the page did not show (a ticked box, the employment type). Then replace the whole field. Change only fields that were in the before and after. If the form demands something you do not know (a month, say), do not guess: skip that entry and ask at the end.
    An approved field that the form does not have is no reason to stop: mention it at the end.
-4. Read the fields back before saving, with something that shows the whole value (a screenshot cuts long text). They must be the approved text, whole, with its line breaks.
-5. Save, and check that the page shows the new text. If the site refuses it, read why. Shorten a text that is too long without changing what it says, and tell them at the end. Try anything else once more at most, then skip it and report it.
+4. Read the fields back before saving, with something that shows the whole value (a screenshot cuts long text). They must be the approved text, whole, with its line breaks: typing can drop letters, so set the field's value directly where the tool can.
+5. Save, and check that the page shows the new text. LinkedIn may then offer a ready-made post about the change: dismiss it, never publish it. If the site refuses it, read why. Shorten a text that is too long without changing what it says, and tell them at the end. Try anything else once more at most, then skip it and report it.
 
 Skills go in one at a time, picked from LinkedIn's suggestions when one means the same; put them in order or pin them only if the page offers it.
 

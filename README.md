@@ -19,7 +19,7 @@ The name is a joke. The output is not: LarpedIn presents what you really did as 
 > LinkedIn [prohibits](https://www.linkedin.com/help/linkedin/answer/a1341387) third-party tools that automate its website, and that is how LarpedIn edits your profile. **It can get your account restricted or closed.** If you do not accept that risk, ask for the text only and paste it yourself.
 
 > [!NOTE]
-> This is an early version. Filling in a profile and publishing a post have been tried from start to finish on stand-ins for LinkedIn, not yet on the real site.
+> This is an early version. Filling in a profile has been tried on one real LinkedIn account. Putting an old profile back and publishing a post have only been tried on stand-ins.
 
 ## Install
 
