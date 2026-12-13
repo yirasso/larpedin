@@ -1,6 +1,6 @@
 {
   "name": "larpedin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An excellent LinkedIn profile by talking to Claude: it writes every section from your CV and GitHub and fills it in on LinkedIn in your own browser, and writes and publishes posts, each with your yes.",
   "author": {
     "name": "yirasso"
@@ -13,6 +13,9 @@
     "plugin",
     "linkedin",
     "profile",
+    "banner",
+    "posts",
+    "resume",
     "cv",
     "career"
   ]

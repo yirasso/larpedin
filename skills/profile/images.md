@@ -24,7 +24,7 @@ Suggest one when there is none, or when it is one of LinkedIn's own pictures or 
 
 1. If the banner there now is their own picture, ask them to keep a copy first: it cannot be put back without the file. If it is one of LinkedIn's, note which in `applied.md`.
 2. On the profile: the pencil on the banner, *Edit cover image*, then *Change photo* if there already is one.
-3. *Upload single photo* opens a file window of the computer, which you cannot use. Load [form.js](../../scripts/form.js) as in [apply.md](apply.md) and run `await larpedin.pick('Upload single photo')`, with the button's own words. It puts the file field on the page instead. Find the field called "larpedin file" and give it the chosen file with the browser's upload tool (`file_upload`).
+3. *Upload single photo* opens a file window of the computer, which you cannot use. Load [form.js](../../scripts/form.js) as in [apply.md](apply.md) and run `await larpedin.pick('Upload single photo')`, with the button's own words. It puts the file field on the page instead. Find the field called "larpedin file" and give it the chosen file with the browser's upload tool (`file_upload`). If the tool refuses the path, copy the file into the session's own folder for the upload and delete the copy afterwards.
 4. Check how LinkedIn cut it, save, reload, and look at it behind the photo. If LinkedIn offers to post about it, decline. Log it: `changed: banner, <address of the picture's page>`.
 
 If the upload does not work, give them the file and say where to put it.

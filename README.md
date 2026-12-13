@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/cover.png" alt="LarpedIn: you say &quot;Revamp my LinkedIn&quot;, and a made-up person, Zara Quill, gets a finished profile with a banner, a short headline, an About and skills" width="820">
+
 # LarpedIn
 
 **An excellent LinkedIn profile, by talking to Claude.**
@@ -34,6 +36,7 @@ Then just talk to it, in any language. What it writes for LinkedIn is in English
 
 - "Revamp my LinkedIn. My CV is in Downloads/cv.pdf and my GitHub is octocat. I want a junior backend job."
 - "Write me three headlines for product roles."
+- "Suggest a banner for my profile."
 - "Write a LinkedIn post about the project in this folder."
 
 To let it work on LinkedIn, add the [Claude in Chrome](https://code.claude.com/docs/en/chrome) extension, run `/chrome` in Claude Code, and sign in to LinkedIn in that browser yourself. LarpedIn never asks for your password.
@@ -48,9 +51,9 @@ The commands `/larpedin:setup`, `/larpedin:profile` and `/larpedin:post` do the 
 2. shows you the before and after, and what it would add or remove, and asks once;
 3. fills in and saves every section, with *Notify network* off, and checks the result.
 
-It also reminds you when the photo is missing or old, and suggests five free banners that suit your field. It puts one on only if you pick it.
+**A photo and a banner.** It reminds you when your photo is missing or old, and suggests five free banners that suit your field. It puts one on only if you pick it. The photo is yours to add.
 
-"Put my old profile back" fills the saved text in again. If LinkedIn shows a CAPTCHA or a security check, Claude stops and hands over to you.
+"Put my old profile back" fills the saved text in again; pictures are not saved. If LinkedIn shows a CAPTCHA or a security check, Claude stops and hands over to you.
 
 See what it made of a [fictional CV](examples/cv.md): [the profile](examples/profile.md). Its headline:
 
@@ -114,4 +117,4 @@ The tests run against a local stand-in for LinkedIn and never reach the real sit
 
 ## License
 
-[MIT](LICENSE). LarpedIn is an independent project, not affiliated with, endorsed or sponsored by LinkedIn. LinkedIn is a trademark of LinkedIn Corporation.
+[MIT](LICENSE). The wave in the cover picture is adapted from Hokusai's *The Great Wave off Kanagawa*, which is in the public domain. LarpedIn is an independent project, not affiliated with, endorsed or sponsored by LinkedIn. LinkedIn is a trademark of LinkedIn Corporation.
