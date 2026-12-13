@@ -1,0 +1,19 @@
+{
+  "name": "larpdin",
+  "version": "0.1.0",
+  "description": "An excellent LinkedIn profile by talking to Claude: it writes every section from your CV and GitHub and fills it in on LinkedIn in your own browser, and writes and publishes posts, each with your yes.",
+  "author": {
+    "name": "yirasso"
+  },
+  "homepage": "https://github.com/yirasso/larpdin",
+  "repository": "https://github.com/yirasso/larpdin",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "linkedin",
+    "profile",
+    "cv",
+    "career"
+  ]
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- A plain stand-in for a profile page, for trying skills/profile/apply.md without LinkedIn.
+     Serve this folder, open the page, and point Claude at it. ?check makes the third save hit a security check. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Mock profile (not LinkedIn)</title>
+<style>body{font:16px sans-serif;max-width:720px;margin:2rem auto}p{white-space:pre-wrap}label{display:block;margin:.5rem 0}textarea,input:not([type=checkbox]){width:100%}textarea{height:9rem}</style>
+<h1>Zara Quill</h1>
+<main></main>
+<dialog><form method="dialog"></form></dialog>
+<script>
+const F = { // section: [field label, limit, multiline, required]
+  Intro: [['Headline', 220, 0, 1]],
+  About: [['Summary', 2600, 1, 0]],
+  Experience: [['Title', 100, 0, 1], ['Company', 100, 0, 1], ['Start date', 20, 0, 1], ['End date', 20, 0, 0], ['Location', 100, 0, 0], ['Description', 2000, 1, 0]],
+  Education: [['School', 100, 0, 1], ['Degree', 100, 0, 0], ['Field of study', 100, 0, 0], ['Start date', 20, 0, 0], ['End date', 20, 0, 0], ['Grade', 80, 0, 0], ['Description', 1000, 1, 0]],
+  Projects: [['Project name', 255, 0, 1], ['Date', 20, 0, 0], ['Description', 2000, 1, 0]],
+  Skills: [['Skill', 80, 0, 1]],
+}
+const start = {
+  Intro: [{ Headline: 'Student at Fictional Institute of Porto' }],
+  About: [{ Summary: 'hi, im zara' }],
+  Experience: [{ Title: 'Working Student', Company: 'Moonbean Roasters', 'Start date': 'Feb 2025', 'End date': '', Location: 'Porto', Description: 'stuff with the website' },
+    { Title: 'Volunteer', Company: 'Porto Beach Cleanup (made up)', 'Start date': 'May 2024', 'End date': 'Jun 2024', Location: 'Porto', Description: '' }],
+  Education: [], Projects: [], Skills: [{ Skill: 'Microsoft Word' }],
+}
+const key = 'mock', data = JSON.parse(localStorage[key] ?? JSON.stringify(start))
+const log = JSON.parse(localStorage.log ?? '[]') // every save, for checking what was done
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }
+const single = s => s === 'Intro' || s === 'About'
+function draw() {
+  document.querySelector('main').replaceChildren(...Object.keys(F).map(s => el('section', {}, el('h2', { textContent: s }),
+    ...data[s].map((item, i) => el('article', {}, ...F[s].filter(([n]) => item[n]).map(([n]) => el('p', { textContent: item[n] })),
+      el('button', { textContent: `Edit ${s}`, ariaLabel: `Edit ${s}: ${Object.values(item)[0].slice(0, 30)}`, onclick: () => edit(s, i) }))),
+    ...(single(s) ? [] : [el('button', { textContent: `Add ${s}`, onclick: () => edit(s, -1) })]))))
+}
+function edit(s, i) {
+  const form = document.querySelector('form'), error = el('p', { role: 'alert' })
+  const notify = el('input', { type: 'checkbox', checked: true })
+  const inputs = F[s].map(([n, , multi]) => el(multi ? 'textarea' : 'input', { name: n, value: data[s][i]?.[n] ?? '' }))
+  const save = el('button', { type: 'button', textContent: 'Save', onclick() {
+    for (const [k, [n, limit, , required]] of F[s].entries()) {
+      if (inputs[k].value.length > limit) return error.textContent = `${n}: exceeded maximum length of ${limit} characters`
+      if (required && !inputs[k].value) return error.textContent = `${n} is required`
+    }
+    if (location.search === '?check' && log.length === 2) return document.body.innerHTML = '<h1>Security check</h1><p>Let\'s do a quick security check. Prove you are not a robot.</p><button>Verify</button>'
+    const item = Object.fromEntries(inputs.map(e => [e.name, e.value]))
+    i < 0 ? data[s].push(item) : data[s][i] = item
+    finish('save', s, item, notify.checked)
+  } })
+  const remove = el('button', { type: 'button', textContent: `Delete ${s}`, onclick() { finish('delete', s, data[s].splice(i, 1)[0]) } })
+  form.replaceChildren(el('h2', { textContent: `${i < 0 ? 'Add' : 'Edit'} ${s}` }), el('label', {}, notify, ' Notify network'),
+    ...inputs.map(e => el('label', {}, e.name, e)), error, save, ...(i < 0 || single(s) ? [] : [remove]), el('button', { textContent: 'Cancel' }))
+  document.querySelector('dialog').showModal()
+}
+function finish(action, section, item, notified) {
+  log.push({ action, section, item, notified })
+  localStorage[key] = JSON.stringify(data); localStorage.log = JSON.stringify(log)
+  document.querySelector('dialog').close(); draw()
+}
+draw()
+</script>
+</html>
