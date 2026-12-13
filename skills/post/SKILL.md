@@ -15,7 +15,7 @@ Write about what they asked, from what they told you, `facts.md`, or the project
 
 - True: no invented stories, numbers, quotes or feelings. A claim about the world that you did not check, check or leave out.
 - The first two lines show before "see more": open with the actual point.
-- One idea, short paragraphs, their voice and language. Usually 600 to 1,300 characters; the limit is 3,000.
+- One idea, short paragraphs, their voice. In English, unless `facts.md` or the person says another language. Usually 600 to 1,300 characters; the limit is 3,000.
 - No hook formulas, one-line-per-sentence drama, "I'm humbled", engagement bait, or rows of emoji. Up to three hashtags, or none.
 - Plain text: LinkedIn shows Markdown as it is. The tool publishes text only, so links go in the text, and a picture has to be added by hand.
 - Before a post that names an employer, a client or another person, or that shows something that may be confidential, point it out.

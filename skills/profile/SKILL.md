@@ -21,7 +21,7 @@ Find the one thing this person should be remembered for, given the target, and m
 - Keywords a recruiter for the target would search for, where they are true, in the headline, About, titles and skills.
 - Short sentences, first person, no third-person bio. No "passionate about", "results-driven", "in today's fast-paced world", strings of three adjectives, or rows of emoji.
 - A student or beginner is not padded: projects carry the weight, and say plainly what is being looked for.
-- In the profile's language, natural to a native speaker. European Portuguese stays European.
+- In English, unless `facts.md` or the person says another language, and natural to a native speaker. Keep the official names of schools and companies.
 - LinkedIn shows plain text: no Markdown inside a block. Use line breaks and "•".
 
 The sections, in LinkedIn's terms:

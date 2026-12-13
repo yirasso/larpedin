@@ -30,7 +30,7 @@ In Claude Code:
 /plugin install larpedin@larpedin
 ```
 
-Then just talk to it, in any language:
+Then just talk to it, in any language. What it writes for LinkedIn is in English unless you ask for another one:
 
 - "Revamp my LinkedIn. My CV is in Downloads/cv.pdf and my GitHub is octocat. I want a junior backend job."
 - "Write me three headlines for product roles."
