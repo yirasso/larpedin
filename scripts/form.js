@@ -111,6 +111,22 @@
     }
     return { added }
   }
-  globalThis.larpedin = { fill, skills }
+  // Presses an upload button but keeps the computer's file window shut, and puts the file field on the page for the upload tool.
+  async function pick(name) {
+    guard()
+    const go = button(document, name)
+    if (!go) throw new Error(`No button "${name}".`)
+    const { click } = HTMLInputElement.prototype
+    let field
+    HTMLInputElement.prototype.click = function () {
+      if (this.type !== 'file') return click.call(this)
+      field = this
+    }
+    try { go.click(); await until(() => field, 3000, 'The button opened no file field.') } finally { HTMLInputElement.prototype.click = click }
+    if (!field.isConnected) go.closest('dialog, body').append(field)
+    field.setAttribute('aria-label', 'larpedin file')
+    return { ready: true, accepts: field.accept }
+  }
+  globalThis.larpedin = { fill, skills, pick }
   return 'larpedin ready'
 })()

@@ -32,7 +32,8 @@ The sections, in LinkedIn's terms:
 - **Education**, one per degree: school, degree, field, dates; description (1,000) only when it adds something.
 - **Projects**, one per project: name, dates, link; description (2,000). Pick the three to five that serve the target; leave the rest out.
 - **Skills**: up to 30 real ones, the most relevant first, one per line; say which to pin at the top.
-- **Finish it**: a short list of what only they can do: photo, banner, location, custom URL, GitHub in Featured.
+- **Photo and banner**: every time, remind them of the photo if it is missing or old, and suggest a banner that suits their field: [images.md](images.md).
+- **Finish it**: a short list of what only they can do: the photo, location, custom URL, GitHub in Featured.
 
 Leave out a section that has no facts, and say what would fill it.
 

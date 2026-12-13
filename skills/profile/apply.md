@@ -76,7 +76,7 @@ Nothing beyond what they approved gets saved. If something new comes up, finish 
 
 ## 4. Check and report
 
-Reload the profile and compare it with what was approved, entries left alone included. Then report in a few lines: what is live, what is not and why, and where the old text is.
+Reload the profile and compare it with what was approved, entries left alone included. Then report in a few lines: what is live, what is not and why, and where the old text is. End with the photo and the banner: [images.md](images.md).
 
 ## Putting the old profile back
 

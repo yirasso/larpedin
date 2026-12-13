@@ -36,6 +36,12 @@
     is(saves().slice(3).map(s => s.item.Skill), ['Rust', 'C#', 'Node.js'])
     close()
 
+    const upload = Object.assign(document.createElement('button'), { textContent: 'Upload single photo', onclick: () => Object.assign(document.createElement('input'), { type: 'file', accept: 'image/png' }).click() })
+    document.body.append(upload)
+    is(await larpedin.pick('Upload single photo'), { ready: true, accepts: 'image/png' })
+    is(document.querySelectorAll('input[type=file][aria-label="larpedin file"]').length, 1)
+    await fails(() => larpedin.pick('Nothing here'), 'No button')
+
     document.body.innerHTML = '<h1>Security check</h1>'
     await fails(() => larpedin.fill({ Headline: 'x' }), 'STOP')
     document.title = 'SELFTEST OK'

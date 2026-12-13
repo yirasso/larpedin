@@ -19,7 +19,7 @@ The name is a joke. The output is not: LarpedIn presents what you really did as 
 > LinkedIn [prohibits](https://www.linkedin.com/help/linkedin/answer/a1341387) third-party tools that automate its website, and that is how LarpedIn edits your profile. **It can get your account restricted or closed.** If you do not accept that risk, ask for the text only and paste it yourself.
 
 > [!NOTE]
-> This is an early version. Filling in a profile has been tried on one real LinkedIn account; the fast way of doing it has saved one entry there, and filled in the other forms without saving. Putting an old profile back and publishing a post have only been tried on stand-ins.
+> This is an early version. Filling in a profile has been tried on one real LinkedIn account; the fast way of doing it has saved one entry there, and filled in the other forms without saving. Putting on a banner has only been tried up to the upload. Putting an old profile back and publishing a post have only been tried on stand-ins.
 
 ## Install
 
@@ -47,6 +47,8 @@ The commands `/larpedin:setup`, `/larpedin:profile` and `/larpedin:post` do the 
 1. saves a copy of your current profile text on your computer;
 2. shows you the before and after, and what it would add or remove, and asks once;
 3. fills in and saves every section, with *Notify network* off, and checks the result.
+
+It also reminds you when the photo is missing or old, and suggests three free banners that suit your field. It puts one on only if you pick it.
 
 "Put my old profile back" fills the saved text in again. If LinkedIn shows a CAPTCHA or a security check, Claude stops and hands over to you.
 
@@ -87,7 +89,7 @@ No. Each post needs your yes.
 
 ### What can it not do?
 
-Posts are text only, and images have to be added by hand: your photo and banner, too. It works on personal profiles, not company pages.
+Posts are text only, and pictures in them have to be added by hand. Your photo, too. It works on personal profiles, not company pages.
 
 ### Where do the length limits come from?
 
